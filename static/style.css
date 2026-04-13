@@ -1,0 +1,214 @@
+:root {
+    --color-brand: #2563EB;
+    --color-brand-hover: #1D4ED8;
+    
+    --color-danger: #DC2626;
+    --color-danger-hover: #B91C1C;
+    
+    --color-text-main: #111827;   
+    --color-text-muted: #6B7280; 
+    
+    --color-bg-base: #F9FAFB;   
+    --color-bg-surface: #FFFFFF;  
+    --color-border: #E5E7EB; 
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+    background-color: var(--color-bg-base);
+    color: var(--color-text-main);
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 32px 20px;
+    line-height: 1.5;
+}
+
+h1 {
+    font-size: 1.25rem;
+    color: var(--color-text-muted);
+    font-weight: normal;
+    margin-bottom: 24px;
+}
+
+h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--color-text-main);
+    letter-spacing: -0.02em;
+    margin: 32px 0 16px 0;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid var(--color-border);
+    margin: 24px 0;
+}
+
+a {
+    color: var(--color-brand);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.15s ease;
+}
+
+a:hover {
+    color: var(--color-brand-hover);
+    text-decoration: underline;
+}
+
+a[href*="delete"] {
+    color: var(--color-danger);
+}
+a[href*="delete"]:hover {
+    color: var(--color-danger-hover);
+}
+
+a[href="/add"] {
+    display: inline-block;
+    background-color: var(--color-brand);
+    color: #FFFFFF;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    margin-bottom: 16px;
+}
+a[href="/add"]:hover {
+    background-color: var(--color-brand-hover);
+    color: #FFFFFF;
+}
+
+div > a {
+    color: var(--color-text-muted);
+    margin-right: 12px;
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+div > a:hover {
+    background-color: var(--color-border);
+    color: var(--color-text-main);
+    text-decoration: none;
+}
+
+table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    background-color: var(--color-bg-surface);
+    border: 1px solid var(--color-border) !important;
+    border-radius: 8px;
+    margin-top: 8px;
+}
+
+th, td {
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--color-border);
+    vertical-align: middle;
+}
+
+th {
+    background-color: var(--color-bg-base);
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+td:last-child {
+    font-size: 0.875rem;
+    white-space: nowrap;
+}
+
+
+td:nth-child(6) {
+    max-width: 200px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--color-text-muted);
+}
+
+tr:hover td {
+    background-color: #F9FAFB;
+}
+
+th select {
+    margin-left: 8px;
+    padding: 2px 4px;
+    width: auto;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    background-color: var(--color-bg-surface);
+    color: var(--color-text-main);
+    font-size: 0.875rem;
+}
+
+th a {
+    color: var(--color-brand);
+    font-size: 0.875rem;
+    margin-left: 8px;
+    display: inline-block;
+}
+
+form {
+    background-color: var(--color-bg-surface);
+    padding: 32px;
+    border-radius: 8px;
+    border: 1px solid var(--color-border);
+    margin-bottom: 24px;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="date"],
+select {
+    width: 100%;
+    padding: 10px 12px;
+    margin: 8px 0 24px 0;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    font-size: 1rem;
+    background-color: var(--color-bg-surface);
+    color: var(--color-text-main);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus, select:focus {
+    border-color: var(--color-brand);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1); /* フォーカス状態を明確に */
+}
+
+button[type="submit"] {
+    background-color: var(--color-brand);
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    width: 100%;
+    transition: background-color 0.2s;
+}
+
+button[type="submit"]:hover {
+    background-color: var(--color-brand-hover);
+}
+
+ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+li {
+    background-color: var(--color-bg-surface);
+    margin-bottom: 8px;
+    padding: 12px 16px;
+    border-radius: 6px;
+    border: 1px solid var(--color-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
