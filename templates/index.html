@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
     <meta charset="UTF-8">
     <title>家計簿</title>
 </head>
@@ -34,20 +35,30 @@
     <table border="1" cellpadding="5" style="border-collapse: collapse; width: 100%;">
         <tr>
             <th>日付</th>
-            <th>作成者</th> <th>金額</th>
+            <th>作成者</th> 
+            <th>金額</th>
             <th>
                 カテゴリ
-            <select name="category" onchange="location.href=`/?cat=${this.value}{% if current_user %}&user={{ current_user }}{% endif %}`">
-                <option value="">すべて</option>
-                {% for cat in categories %}
-                    <option value="{{ cat[1] }}" {% if cat[1] == current_cat %}selected{% endif %}>
-                        {{ cat[1] }}
-                    </option>
-                {% endfor %}
-            </select>
-            <a href="/category_setting">追加</a>
+                <select name="category" onchange="location.href=`/?cat=${this.value}{% if current_user %}&user={{ current_user }}{% endif %}{% if current_type %}&type={{ current_type }}{% endif %}`">
+                    <option value="">すべて</option>
+                    {% for cat in categories %}
+                        <option value="{{ cat[1] }}" {% if cat[1] == current_cat %}selected{% endif %}>
+                            {{ cat[1] }}
+                        </option>
+                    {% endfor %}
+                </select>
+                <a href="/category_setting">追加</a>
             </th>
-            <th>種別</th>
+            
+            <th>
+                種別
+                <select name="type" onchange="location.href=`/?type=${this.value}{% if current_user %}&user={{ current_user }}{% endif %}{% if current_cat %}&cat={{ current_cat }}{% endif %}`">
+                    <option value="">すべて</option>
+                    <option value="収入" {% if current_type == '収入' %}selected{% endif %}>収入</option>
+                    <option value="支出" {% if current_type == '支出' %}selected{% endif %}>支出</option>
+                </select>
+            </th>
+            
             <th>メモ</th>
             <th>操作</th>
         </tr>

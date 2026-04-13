@@ -2,13 +2,14 @@
 <html>
 <head>
     <title>カテゴリ設定</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
     <h1>カテゴリの管理</h1>
 
     <form method="POST">
         新しいカテゴリ名: 
-        <input type="text" name="new_category" required placeholder="例：食費、交際費">
+        <input type="text" name="new_category" maxlength="20" required placeholder="例：食費、交際費">
         <button type="submit">追加</button>
     </form>
 

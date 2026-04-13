@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
     <meta charset="UTF-8">
     <title>家族設定</title>
 </head>
@@ -8,7 +9,7 @@
     <h1>家族を登録</h1>
     
     <form method="POST">
-        名前: <input type="text" name="new_user" placeholder="例：お父さん" required>
+        名前: <input type="text" name="new_user" maxlength="20" placeholder="例：お父さん" required>
         <button type="submit">登録</button>
     </form>
 
