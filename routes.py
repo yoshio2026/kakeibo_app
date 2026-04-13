@@ -6,6 +6,7 @@ def register_routes(app):#一覧表示
     def index():
         target_user = request.args.get("user")
         target_cat = request.args.get("cat")
+        target_type = request.args.get("type")
         
         conn = get_db()
         cur = conn.cursor()
@@ -27,6 +28,10 @@ def register_routes(app):#一覧表示
             query += " AND category = ?"
             params.append(target_cat)
 
+        if target_type:
+            query += " AND type = ?"
+            params.append(target_type)
+
         query += " ORDER BY date DESC"
         
         cur.execute(query, params)
@@ -42,18 +47,25 @@ def register_routes(app):#一覧表示
                                users=users, 
                                categories=categories,
                                current_user=target_user,
-                               current_cat=target_cat)
+                               current_cat=target_cat,
+                               current_type=target_type)
 
-    @app.route("/user_setting", methods=["GET", "POST"])#家族（ユーザー）追加
+    @app.route("/user_setting", methods=["GET", "POST"]) # 家族（ユーザー）追加
     def user_setting():
         conn = get_db() 
         cur = conn.cursor()
         
         if request.method == "POST":
-            new_user = request.form["new_user"]
+            new_user = request.form["new_user"].strip()
+
+            if len(new_user) > 20:
+                conn.close()
+                return "名前は20文字以内にしてください", 400
+            
+
             cur.execute("INSERT OR IGNORE INTO users (name) VALUES (?)", (new_user,))
             conn.commit()
-        
+
         cur.execute("SELECT * FROM users")
         users = cur.fetchall()
         conn.close()
@@ -109,16 +121,24 @@ def register_routes(app):#一覧表示
         conn.close()
         return redirect("/")
     
-    @app.route("/category_setting", methods=["GET", "POST"])#カテゴリ追加・表示
+    @app.route("/category_setting", methods=["GET", "POST"]) # カテゴリ追加・表示
     def category_setting():
         conn = get_db()
         cur = conn.cursor()
         
         if request.method == "POST":
-            new_category = request.form["new_category"]
-            if new_category:
-                cur.execute("INSERT OR IGNORE INTO categories (name) VALUES (?)", (new_category,))
-                conn.commit()
+            new_category = request.form.get("new_category", "").strip()
+            
+            if not new_category:
+                conn.close()
+                return "カテゴリ名を入力してください", 400
+            
+            if len(new_category) > 20:
+                conn.close()
+                return "カテゴリ名は20文字以内にしてください", 400
+            
+            cur.execute("INSERT OR IGNORE INTO categories (name) VALUES (?)", (new_category,))
+            conn.commit()
         
         cur.execute("SELECT * FROM categories")
         categories = cur.fetchall()
